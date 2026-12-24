@@ -1,6 +1,10 @@
-# GDriveBar
+<p align="center">
+  <img src="assets/icon.png" alt="GDriveBar icon" width="128" height="128">
+</p>
 
-A lightweight native macOS menu bar wrapper for mounting Google Drive (and any other `rclone` remote) via **`rclone` + [FUSE-T](https://github.com/macos-fuse-t/fuse-t)**—no kernel extensions, no Electron, and **zero background sync** when unmounted.
+<h1 align="center">GDriveBar</h1>
+
+<p align="center">A lightweight native macOS menu bar wrapper for mounting Google Drive (and any other <code>rclone</code> remote) via <strong><code>rclone</code> + <a href="https://github.com/macos-fuse-t/fuse-t">FUSE-T</a></strong>—no kernel extensions, no Electron, and <strong>zero background sync</strong> when unmounted.</p>
 
 - **Native Swift / AppKit** (`LSUIElement`, no Dock icon, ~30 MB RAM)
 - **Kextless mounting:** uses `rclone mount` + FUSE-T (`--vfs-cache-mode full -o noappledouble`)
