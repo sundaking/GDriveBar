@@ -1,0 +1,44 @@
+name: Build Universal Release
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build universal GDriveBar.app (arm64 + x86_64)
+        run: |
+          mkdir -p GDriveBar.app/Contents/MacOS GDriveBar.app/Contents/Resources
+          cp Info.plist GDriveBar.app/Contents/Info.plist
+          cp AppIcon.icns GDriveBar.app/Contents/Resources/AppIcon.icns
+
+          swiftc -O -target arm64-apple-macosx12.0 -framework AppKit -framework UserNotifications \
+            -o GDriveBar-arm64 GDriveBar.swift
+          swiftc -O -target x86_64-apple-macosx12.0 -framework AppKit -framework UserNotifications \
+            -o GDriveBar-x86_64 GDriveBar.swift
+          lipo -create -output GDriveBar.app/Contents/MacOS/GDriveBar GDriveBar-arm64 GDriveBar-x86_64
+          rm -f GDriveBar-arm64 GDriveBar-x86_64
+
+          codesign -s - -f --identifier com.user.gdrivebar GDriveBar.app/Contents/MacOS/GDriveBar
+          codesign -s - -f --identifier com.user.gdrivebar GDriveBar.app
+          ditto -c -k --sequesterRsrc --keepParent GDriveBar.app GDriveBar-universal.zip
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GDriveBar-universal
+          path: GDriveBar-universal.zip
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: GDriveBar-universal.zip
