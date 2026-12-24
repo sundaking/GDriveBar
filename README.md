@@ -64,6 +64,8 @@ open -a GDriveBar
 ## Related menu bar apps
 
 - **[ClamBar](https://github.com/sundaking/ClamBar)** — lightweight on-demand macOS menu bar wrapper for ClamAV + local SHA-256 VirusTotal hash lookup
+- **[TunnelBar](https://github.com/sundaking/TunnelBar)** — lightweight native macOS menu bar manager for persistent SSH port-forwarding tunnels from `~/.ssh/config`
+- **[PortBar](https://github.com/sundaking/PortBar)** — zero-dependency native macOS menu bar monitor and process killer for local listening TCP dev ports
 
 ## License
 
